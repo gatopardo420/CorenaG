@@ -6,7 +6,7 @@
     <title>Corena G Business Consulting</title>
     <meta
       name="description"
-      content="Boutique de infraestructura juridica y empresarial para companias que necesitan contratar, vender, responder y proteger valor con mayor solidez."
+      content="Boutique de infraestructura jurídica y empresarial para compañías que necesitan contratar, vender, responder y proteger valor con mayor solidez."
     />
     <link rel="stylesheet" href="src/styles.css" />
   </head>
@@ -23,7 +23,7 @@
         </span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <button aria-label="Menú de navegación" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span></span>
         <span></span>
       </button>
@@ -34,6 +34,7 @@
         <a href="#legal" data-route="legal">Legal</a>
         <a href="#metodo" data-route="metodo">Evaluaci&oacute;n</a>
         <a href="#contacto" data-route="contacto">Contacto</a>
+        <a href="#plataforma" data-route="plataforma">Plataforma</a>
       </nav>
 
       <a class="header-cta" href="https://wa.me/573054685862">WhatsApp</a>
@@ -46,14 +47,14 @@
           <div class="shell hero-grid">
             <div class="hero-copy">
               <p class="eyebrow">Infraestructura jur&iacute;dica y empresarial</p>
-              <img class="hero-logo" src="public/corena-g-logo-blue.png" alt="Corena G Business Consulting" />
+              <img class="hero-logo" fetchpriority="high" src="public/corena-g-logo-blue.png" alt="Corena G Business Consulting" />
               <p class="hero-lead">
                 Fortalecemos la estructura jur&iacute;dica y empresarial de compa&ntilde;&iacute;as que
                 necesitan contratar, vender, responder y proteger valor con mayor solidez.
               </p>
               <div class="hero-actions">
                 <a class="button button-primary" href="#consultoria" data-route="consultoria">Entrar a consultor&iacute;a</a>
-                <a class="button button-secondary" href="#legal" data-route="legal">Ver unidad legal</a>
+                <a class="button button-secondary" href="#plataforma" data-route="plataforma">Déjelo por Escrito →</a>
                 <a class="button button-signal" href="#contacto" data-route="contacto">Definir mi ruta</a>
               </div>
             </div>
@@ -110,7 +111,7 @@
             <h2>Una mirada completa a la propuesta de Corena G.</h2>
           </div>
           <div class="shell video-frame">
-            <video controls autoplay muted loop playsinline poster="public/corena-g-solutions-board.png">
+            <video preload="none" controls muted loop playsinline poster="public/corena-g-solutions-board.png">
               <source src="public/corena-g-main-hero.mp4" type="video/mp4" />
             </video>
           </div>
@@ -118,13 +119,36 @@
 
         <section class="section solutions-showcase">
           <div class="shell showcase-frame">
-            <img src="public/corena-g-solutions-board.png" alt="Soluciones de Corena G Business Consulting" />
+            <img loading="lazy" src="public/corena-g-solutions-board.png" alt="Soluciones de Corena G Business Consulting" />
           </div>
           <div class="shell showcase-actions">
             <a class="button button-primary" href="#consultoria" data-route="consultoria">Ver soluciones empresariales</a>
             <a class="button button-secondary" href="#legal" data-route="legal">Evaluar asunto jur&iacute;dico</a>
           </div>
         </section>
+      </section>
+
+      <section class="view" id="plataforma" data-view="plataforma">
+        <div class="shell digital">
+          <p class="eyebrow">Herramientas de Corena G · Beta privada</p>
+          <h1>Déjelo por Escrito</h1>
+          <p class="digital-intro">Elija cómo quiere trabajar. Use únicamente datos ficticios. Los documentos son borradores de prueba. No hay cobros, firma ni radicación.</p>
+          <div class="digital-grid">
+            <article>
+              <span>01 &nbsp; / &nbsp; Personas y negocios</span>
+              <h2>Preparar un documento</h2>
+              <p>Redacte una carta, organice un acuerdo o revise un archivo en Studio.</p>
+              <a class="button button-primary" data-personas href="https://studio-dejelo-por-escrito-beta.netlify.app/" rel="noreferrer">Abrir Studio de prueba →</a>
+            </article>
+            <article>
+              <span>02 &nbsp; / &nbsp; Empresas</span>
+              <h2>Organizar la operación</h2>
+              <p>Revise contratos, vencimientos y pagos en un espacio para empresas. Los proyectos se guardan en este navegador.</p>
+              <a class="button button-primary" data-empresas href="#contacto" data-route="contacto">Solicitar acceso a Empresas →</a>
+            </article>
+          </div>
+          <p>¿Necesita revisar un caso real? <a class="digital-link" href="#metodo" data-route="metodo">Identifique el servicio adecuado</a></p>
+        </div>
       </section>
 
       <section class="view" id="consultoria" data-view="consultoria">
@@ -153,7 +177,7 @@
           <div class="shell solution-grid" data-solution-grid>
             <article class="solution-card" data-category="entrada">
               <span>Entrada</span>
-              <h3>Diagn&oacute;stico de Estructura Empresarial 360</h3>
+              <h3>Diagnóstico Legal-Documental 360</h3>
               <p>Lectura ejecutiva de brechas jur&iacute;dicas, contractuales y de cumplimiento que afectan cierres, validaciones o exposici&oacute;n.</p>
               <ul>
                 <li>Lectura de riesgo y oportunidad</li>
@@ -161,9 +185,15 @@
                 <li>Ruta de intervenci&oacute;n</li>
               </ul>
             </article>
+            <article class="solution-card" data-category="entrada">
+              <span>Entrada</span>
+              <h3>SECOP Ready Básico</h3>
+              <p>Revisamos la oportunidad que identificó, los requisitos de participación y las fechas del proceso.</p>
+              <ul><li>Requisitos y soportes</li><li>Brechas por resolver</li><li>Decisión de participación</li></ul>
+            </article>
             <article class="solution-card" data-category="implementacion">
               <span>Implementaci&oacute;n</span>
-              <h3>Proveedor Corporativo Ready</h3>
+              <h3>Compliance y Debida Diligencia Empresarial</h3>
               <p>Preparaci&oacute;n para filtros de compras, onboarding, compliance y validaciones de terceros exigentes.</p>
               <ul>
                 <li>Alistamiento corporativo</li>
@@ -173,7 +203,7 @@
             </article>
             <article class="solution-card" data-category="implementacion">
               <span>Implementaci&oacute;n</span>
-              <h3>Privacidad y Cumplimiento Preventivo</h3>
+              <h3>Privacidad y Cumplimiento Documental</h3>
               <p>Regularizaci&oacute;n proporcional para reducir exposici&oacute;n frente a datos personales, requerimientos y brechas operativas.</p>
               <ul>
                 <li>Enfoque preventivo</li>
@@ -224,7 +254,7 @@
             </p>
           </div>
           <div class="shell video-frame marble-video">
-            <video controls muted loop playsinline poster="public/corena-g-consulting-hero.png">
+            <video preload="none" controls muted loop playsinline poster="public/corena-g-consulting-hero.png">
               <source src="public/corena-g-consulting-video.mp4" type="video/mp4" />
             </video>
           </div>
@@ -233,7 +263,7 @@
 
       <section class="view" id="legal" data-view="legal">
         <div class="page-hero legal-hero">
-          <video autoplay muted loop playsinline poster="public/corena-g-logo-blue.png">
+          <video controls preload="none" muted loop playsinline poster="public/corena-g-logo-blue.png">
             <source src="public/corena-g-brand-motion-b.mp4" type="video/mp4" />
           </video>
           <div class="shell legal-copy">
@@ -275,10 +305,10 @@
               </p>
             </div>
             <div class="carousel-stage">
-              <video class="is-active" controls muted playsinline poster="public/corena-g-logo-blue.png">
+              <video preload="none" class="is-active" controls muted playsinline poster="public/corena-g-logo-blue.png">
                 <source src="public/corena-g-brand-motion-a.mp4" type="video/mp4" />
               </video>
-              <video controls muted playsinline poster="public/corena-g-logo-blue.png">
+              <video preload="none" controls muted playsinline poster="public/corena-g-logo-blue.png">
                 <source src="public/corena-g-brand-motion-b.mp4" type="video/mp4" />
               </video>
               <div class="carousel-controls" aria-label="Controles del carrusel de videos">
@@ -319,11 +349,13 @@
                 <button type="button" data-answer="contratos">Mis contratos o anexos son d&eacute;biles.</button>
                 <button type="button" data-answer="datos">Manejo datos personales y no tengo soporte claro.</button>
                 <button type="button" data-answer="corporativo">Un cliente corporativo me est&aacute; exigiendo soportes para contratar.</button>
+                <button type="button" data-answer="secop">Quiero participar en un proceso de contratación estatal que ya identifiqué.</button>
                 <button type="button" data-answer="legal">Tengo una controversia o cartera relevante.</button>
               </div>
-              <div class="diagnostic-result" data-diagnostic-result>
+              <div class="diagnostic-result" data-diagnostic-result aria-live="polite">
                 <strong>Ruta sugerida</strong>
                 <p>Elija una situaci&oacute;n para orientar la entrada.</p>
+                <a href="#contacto" data-route="contacto" class="button button-primary">Consultar esta ruta</a>
               </div>
             </div>
           </div>
@@ -363,11 +395,13 @@
               <label>
                 Tipo de necesidad
                 <select name="need">
-                  <option value="Diagnostico empresarial">Diagn&oacute;stico empresarial</option>
-                  <option value="Contratos y relacion comercial">Contratos y relaci&oacute;n comercial</option>
-                  <option value="Privacidad y cumplimiento">Privacidad y cumplimiento</option>
-                  <option value="Proveedor corporativo / SECOP">Proveedor corporativo / SECOP</option>
-                  <option value="Asunto juridico selectivo">Asunto jur&iacute;dico selectivo</option>
+                  <option>Diagnóstico Legal-Documental 360</option>
+<option>Blindaje Contractual Comercial</option>
+<option>Privacidad y Cumplimiento Documental</option>
+<option>Compliance y Debida Diligencia Empresarial</option>
+<option>SECOP Ready Básico</option>
+<option>Asunto jurídico selectivo</option>
+<option>Acceso a Déjelo por Escrito Empresas</option>
                 </select>
               </label>
               <label>
@@ -380,13 +414,14 @@
               </label>
               <label>
                 Resumen breve
-                <textarea name="summary" rows="5" placeholder="Ej.: un cliente corporativo nos pidio soportes para contratar y queremos responder con seriedad."></textarea>
+                <textarea name="summary" rows="5" maxlength="600" placeholder="Ej.: un cliente corporativo nos pidió soportes para contratar y queremos responder con seriedad."></textarea>
               </label>
+              <small>Evite incluir datos sensibles o información de terceros. Revise el mensaje antes de enviarlo en WhatsApp.</small>
               <div class="intake-actions">
                 <button class="button button-primary" type="submit">Preparar mensaje</button>
                 <a class="button button-secondary" data-whatsapp-link href="https://wa.me/573054685862">Abrir WhatsApp</a>
               </div>
-              <output class="intake-output" data-intake-output>El resumen aparecer&aacute; aqu&iacute; antes de enviarlo.</output>
+              <output class="intake-output" data-intake-output aria-live="polite">El resumen aparecer&aacute; aqu&iacute; antes de enviarlo.</output>
             </form>
           </div>
         </section>

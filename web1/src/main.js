@@ -12,6 +12,7 @@ function setRoute(routeName, shouldPush = true) {
 
   views.forEach((view) => {
     view.classList.toggle("is-active", view.dataset.view === route);
+    if (view.dataset.view !== route) view.querySelectorAll("video").forEach(v => v.pause());
   });
 
   navLinks.forEach((link) => {
@@ -67,16 +68,12 @@ filterButtons.forEach((button) => {
 });
 
 const diagnosticCopy = {
-  entrada:
-    "Ruta sugerida: Diagnostico de Estructura Empresarial 360. Primero conviene leer el caso, priorizar riesgos y decidir si procede implementacion.",
-  contratos:
-    "Ruta sugerida: Blindaje Contractual Comercial. El frente visible esta en contratos, anexos, soportes y reglas de cierre.",
-  datos:
-    "Ruta sugerida: Privacidad y Cumplimiento Preventivo. La prioridad es reducir exposicion, regularizar lo proporcional y alinear la practica con lo exigible.",
-  corporativo:
-    "Ruta sugerida: Proveedor Corporativo Ready. El objetivo es fortalecer la preparacion frente a onboarding, compliance y filtros de comprador.",
-  legal:
-    "Ruta sugerida: Unidad juridica selectiva. El asunto debe pasar filtro de valor economico, capacidad tecnica y conveniencia estrategica.",
+  entrada: ["Diagnóstico Legal-Documental 360", "Revisemos qué documentos faltan y cuáles conviene atender primero."],
+  contratos: ["Blindaje Contractual Comercial", "Revisemos obligaciones, anexos y condiciones de pago y entrega."],
+  datos: ["Privacidad y Cumplimiento Documental", "Identifiquemos los usos de los datos y los soportes que necesita."],
+  corporativo: ["Compliance y Debida Diligencia Empresarial", "Contrastemos los requisitos del comprador con los soportes disponibles."],
+  secop: ["SECOP Ready Básico", "Indique la referencia del proceso y su fecha de cierre para revisar los requisitos."],
+  legal: ["Asunto jurídico selectivo", "Describa brevemente la controversia e indique si hay un plazo próximo."],
 };
 
 const diagnostic = document.querySelector("[data-diagnostic]");
@@ -91,7 +88,10 @@ if (diagnostic && diagnosticResult) {
       item.classList.toggle("is-selected", item === button);
     });
 
-    diagnosticResult.textContent = diagnosticCopy[button.dataset.answer];
+    const [need, explanation] = diagnosticCopy[button.dataset.answer];
+    diagnosticResult.textContent = need + ". " + explanation;
+    intake.elements.need.value = need;
+    prepareMessage();
   });
 }
 
@@ -99,9 +99,7 @@ const intake = document.querySelector("[data-intake]");
 const intakeOutput = document.querySelector("[data-intake-output]");
 const whatsappLink = document.querySelector("[data-whatsapp-link]");
 
-if (intake && intakeOutput && whatsappLink) {
-  intake.addEventListener("submit", (event) => {
-    event.preventDefault();
+function prepareMessage() {
     const data = new FormData(intake);
     const need = data.get("need");
     const urgency = data.get("urgency");
@@ -116,8 +114,25 @@ if (intake && intakeOutput && whatsappLink) {
 
     intakeOutput.textContent = message;
     whatsappLink.href = `https://wa.me/573054685862?text=${encodeURIComponent(message)}`;
-  });
 }
+intake.addEventListener("submit", event => {
+  event.preventDefault();
+  prepareMessage();
+  intakeOutput.scrollIntoView({block: "nearest"});
+});
+intake.addEventListener("input", prepareMessage);
+whatsappLink.addEventListener("click", prepareMessage);
+document.querySelector('[data-empresas][data-route]')?.addEventListener('click', () => {
+  intake.elements.need.value = "Acceso a Déjelo por Escrito Empresas";
+  prepareMessage();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    nav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded","false");
+    menuToggle.focus();
+  }
+});
 
 const videoCarousel = document.querySelector("[data-video-carousel]");
 
